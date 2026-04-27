@@ -1,42 +1,76 @@
-# Projeto Agro ML IA
+# 🌾 Agro ML IA
 
-Projeto inicial de dados, machine learning e IA aplicado ao agro, com foco em previsao de produtividade agricola.
+Plataforma inicial de **Ciência de Dados, Machine Learning e Inteligência Artificial aplicada ao agronegócio**, com foco em **previsão de produtividade agrícola** a partir de variáveis ambientais, operacionais e de manejo.
 
-## O que este projeto entrega
+---
 
-- Geracao de dados sinteticos para safras.
-- Treino de modelo de regressao para prever produtividade (`ton/ha`).
-- Salvamento do modelo treinado em `models/agro_productivity_model.joblib`.
-- Script de previsao por linha de comando.
-- App simples em Streamlit para testar cenarios.
+## 🚀 Objetivo do Projeto
 
-## Estrutura
+Este projeto simula um pipeline real de análise preditiva para o agro, permitindo:
+
+- Geração de dados sintéticos de safras
+- Treinamento de modelo de regressão para previsão de produtividade (`ton/ha`)
+- Avaliação de desempenho do modelo
+- Predições via terminal
+- Interface interativa com Streamlit para simulação de cenários
+
+---
+
+# 📦 Principais Entregas
+
+## ✅ Funcionalidades atuais
+
+- **Dataset sintético agrícola** com múltiplas variáveis
+- **Treinamento automatizado** de modelo preditivo
+- **Persistência de modelo** com `joblib`
+- **Métricas salvas em JSON**
+- **Predição por linha de comando**
+- **Dashboard web com Streamlit**
+
+---
+
+# 🗂️ Estrutura do Projeto
 
 ```text
 agro-ml-ia/
-  app.py
-  README.md
-  requirements.txt
-  data/raw/
-  models/
-  src/
-    generate_dataset.py
-    train_model.py
-    predict.py
+│
+├── app.py                         # Interface Streamlit
+├── README.md                      # Documentação principal
+├── requirements.txt               # Dependências
+│
+├── data/
+│   └── raw/
+│       └── agro_productivity.csv  # Dataset gerado
+│
+├── models/
+│   ├── agro_productivity_model.joblib
+│   └── metrics.json
+│
+└── src/
+    ├── generate_dataset.py        # Geração de dados sintéticos
+    ├── train_model.py             # Treinamento do modelo
+    └── predict.py                 # Predição via terminal
 ```
+
+---
+
+## ⚙️ Requisitos
+Python 3.9+
+Anaconda (recomendado no Windows)
+
 
 ## Caso o comando python nao funcione
 
 No seu Windows, voce pode usar o Python do Anaconda:
 
 ```powershell
-C:\Users\Samuel\anaconda3\python.exe --version
+C: ...\anaconda3\python.exe --version
 ```
 
 E o `pip` correspondente:
 
 ```powershell
-C:\Users\Samuel\anaconda3\Scripts\pip.exe install -r requirements.txt
+C: ...\anaconda3\Scripts\pip.exe install -r requirements.txt
 ```
 
 ## Como rodar
@@ -44,19 +78,19 @@ C:\Users\Samuel\anaconda3\Scripts\pip.exe install -r requirements.txt
 Entre na pasta do projeto:
 
 ```powershell
-cd C:\Users\Samuel\Downloads\agro-ml-ia
+cd C: ...\Downloads\agro-ml-ia
 ```
 
 Instale as dependencias:
 
 ```powershell
-C:\Users\Samuel\anaconda3\Scripts\pip.exe install -r requirements.txt
+C: ...\anaconda3\Scripts\pip.exe install -r requirements.txt
 ```
 
 ### 1. Gerar dataset
 
 ```powershell
-C:\Users\Samuel\anaconda3\python.exe src\generate_dataset.py
+C: ...\anaconda3\python.exe src\generate_dataset.py
 ```
 
 Isso cria:
@@ -68,7 +102,7 @@ data/raw/agro_productivity.csv
 ### 2. Treinar o modelo
 
 ```powershell
-C:\Users\Samuel\anaconda3\python.exe src\train_model.py
+C: ...\anaconda3\python.exe src\train_model.py
 ```
 
 Arquivos gerados:
@@ -79,7 +113,7 @@ Arquivos gerados:
 ### 3. Fazer uma previsao no terminal
 
 ```powershell
-C:\Users\Samuel\anaconda3\python.exe src\predict.py
+C: ...\anaconda3\python.exe src\predict.py
 ```
 
 ### 4. Abrir a interface web
@@ -91,26 +125,74 @@ streamlit run app.py
 Se `streamlit` nao estiver no PATH:
 
 ```powershell
-C:\Users\Samuel\anaconda3\python.exe -m streamlit run app.py
+C: ...\anaconda3\python.exe -m streamlit run app.py
 ```
 
-## Variaveis utilizadas
+---
 
-- `region`: regiao agricola
-- `rainfall_mm`: chuva acumulada
-- `avg_temp_c`: temperatura media
-- `soil_ph`: pH do solo
-- `nitrogen_kg_ha`: nitrogenio aplicado
-- `pest_index`: pressao de pragas
-- `irrigation`: possui irrigacao
-- `seed_quality`: qualidade da semente
-- `organic_matter_pct`: materia organica
-- `plant_density_plants_ha`: densidade de plantio
+## 📊 Variáveis Utilizadas
 
-## Ideias para evoluir
+| Variável | Descrição |
+|---------|------------|
+| `region` | Região agrícola |
+| `rainfall_mm` | Chuva acumulada |
+| `avg_temp_c` | Temperatura média |
+| `soil_ph` | pH do solo |
+| `nitrogen_kg_ha` | Nitrogênio aplicado |
+| `pest_index` | Índice de pressão de pragas |
+| `irrigation` | Presença de irrigação |
+| `seed_quality` | Qualidade da semente |
+| `organic_matter_pct` | Matéria orgânica |
+| `plant_density_plants_ha` | Densidade de plantio |
 
-- Trocar os dados sinteticos por dados reais de milho, soja ou cafe.
-- Adicionar classificacao de risco de quebra de safra.
-- Incluir visoes de clima por municipio.
-- Conectar com APIs de clima e mercado.
-- Criar agente de IA para recomendar manejo.
+---
+
+## 🧠 Stack Tecnológica
+
+- Python  
+- Pandas  
+- NumPy  
+- Scikit-learn  
+- Joblib  
+- Streamlit  
+
+---
+
+## 📌 Próximas Evoluções
+
+### 🔬 Expansão técnica
+- Substituir dados sintéticos por dados reais (milho, soja, café)  
+- Integrar APIs climáticas  
+- Incluir preços de mercado  
+- Modelos mais robustos (XGBoost, Random Forest, LightGBM)  
+- Classificação de risco de quebra de safra  
+
+### 🌍 Expansão de produto
+- Dashboard por município  
+- Recomendação de manejo com IA  
+- Sistema SaaS para produtores  
+- Integração com sensores e agricultura de precisão  
+
+---
+
+## 🎯 Visão Estratégica
+
+**Agro ML IA** pode evoluir de projeto educacional para uma plataforma de inteligência agrícola orientada a:
+
+### → Produtividade  
+### → Previsibilidade  
+### → Redução de risco  
+### → Tomada de decisão baseada em dados  
+
+---
+
+## 📄 Licença
+
+MIT License — uso livre para fins acadêmicos, experimentais e de desenvolvimento.
+
+---
+
+## 👨‍💻 Desenvolvido por
+
+**Samuel Amorim**  
+Projeto voltado à interseção entre **IA, Machine Learning e Agronegócio**.
